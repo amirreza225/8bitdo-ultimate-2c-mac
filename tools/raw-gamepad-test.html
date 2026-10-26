@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pad Test</title>
+<style>body{font:16px/1.5 -apple-system,sans-serif;background:#111;color:#eee;padding:16px}b{color:#6cf}.ok{color:#5d5}.bad{color:#f66}pre{white-space:pre-wrap}</style>
+<h2>Press any button on the controller</h2>
+<pre id="o">waiting…</pre>
+<script>
+const names=["A","B","X","Y","LB","RB","LT","RT","Select","Start","L3","R3","Up","Down","Left","Right","Home"];
+function tick(){
+  const pads=[...navigator.getGamepads()].filter(Boolean);
+  if(pads.length){
+    let s="";
+    for(const p of pads){
+      s+=`id: ${p.id}\nmapping: <span class="${p.mapping==="standard"?"ok":"bad"}">${p.mapping||"(none — NOT standard)"}</span>\nbuttons: ${p.buttons.length}  axes: ${p.axes.length}\n`;
+      s+="axes: "+p.axes.map(a=>a.toFixed(2)).join("  ")+"\n";
+      s+="pressed: "+p.buttons.map((b,i)=>b.pressed?`<b>${p.mapping==="standard"?(names[i]||i):i}</b>`:null).filter(Boolean).join(" ")+"\n\n";
+    }
+    document.getElementById("o").innerHTML=s;
+  }else{
+    document.getElementById("o").textContent="waiting…";
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+</script>

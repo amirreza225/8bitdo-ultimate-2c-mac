@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "8BitDo Ultimate 2C Gamepad Fix",
+  "version": "1.0.0",
+  "description": "Remaps the 8BitDo Ultimate 2C Wired (D-input mode, 2dc8:301d) to the standard Xbox gamepad layout for Amazon Luna.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://luna.amazon.com/*",
+        "https://*.luna.amazon.com/*",
+        "https://luna.amazon.co.uk/*",
+        "https://luna.amazon.de/*",
+        "https://luna.amazon.ca/*",
+        "https://luna.amazon.it/*",
+        "https://luna.amazon.fr/*",
+        "https://luna.amazon.es/*",
+        "https://*.luna.amazon.it/*",
+        "https://*.luna.amazon.fr/*",
+        "https://*.luna.amazon.es/*",
+        "https://*.luna.amazon.de/*",
+        "https://*.luna.amazon.co.uk/*",
+        "https://*.luna.amazon.ca/*",
+        "https://hardwaretester.com/*"
+      ],
+      "js": ["remap.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ],
+  "action": { "default_title": "Test 8BitDo mapping", "default_popup": "test.html" }
+}

@@ -1,10 +1,11 @@
-// Remaps the 8BitDo Ultimate 2C Wired controller (D-input mode, USB 2dc8:301d)
-// to the W3C "standard" gamepad layout, presented as an Xbox controller.
+// Remaps the 8BitDo Ultimate 2C Wired (D-input mode, USB 2dc8:301d) and
+// 8BitDo Ultimate wireless (USB 2dc8:3012) controllers to the W3C "standard"
+// gamepad layout, presented as an Xbox controller.
 (() => {
   if (window.__eightBitDoRemap) return;
   window.__eightBitDoRemap = true;
 
-  const MATCH = /2dc8.*301d/i;
+  const MATCH = /2dc8.*(301d|3012)/i;
   const SPOOF_ID = "Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)";
 
   // standard index -> raw button index

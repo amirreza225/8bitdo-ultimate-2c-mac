@@ -1,7 +1,8 @@
 # 8BitDo Ultimate 2C Wired on macOS (Amazon Luna & browser games)
 
 Make the **8BitDo Ultimate 2C Wired Controller** work on a Mac — tested with
-**Amazon Luna** in Google Chrome on Apple Silicon.
+**Amazon Luna** in Google Chrome on Apple Silicon. Also supports the
+**8BitDo Ultimate wireless** (`2dc8:3012`).
 
 macOS has no driver for this controller's default mode, and browsers don't
 know its button layout. This project fixes both with no kernel extension,
@@ -12,7 +13,7 @@ no admin rights and no system changes.
 | Mode | USB ID | What macOS does |
 |---|---|---|
 | XInput (default) | `2dc8:310a` | Xbox 360 protocol (USB class `0xFF/0x5D/0x01`). macOS has no driver for it — the controller is completely ignored. |
-| D-input | `2dc8:301d` | Standard USB HID gamepad. macOS loads its built-in HID driver, but browsers report it with a non-standard layout (`mapping: ""`), so Luna doesn't recognise it and buttons are scrambled. |
+| D-input | `2dc8:301d` (Ultimate 2C Wired), `2dc8:3012` (Ultimate wireless) | Standard USB HID gamepad. macOS loads its built-in HID driver, but browsers report it with a non-standard layout (`mapping: ""`), so Luna doesn't recognise it and buttons are scrambled. |
 
 Writing a real macOS driver that creates a virtual Xbox controller isn't
 possible for most people: it needs Apple-restricted entitlements
@@ -86,6 +87,7 @@ numbers.
 | Mac | Apple M1 Pro, macOS 27.0.1 |
 | Browser | Google Chrome 155 |
 | Controller | 8BitDo Ultimate 2C Wired, D-input mode (`2dc8:301d`), USB device version `0x0114` (as reported in XInput mode) |
+| Also confirmed | 8BitDo Ultimate wireless (`2dc8:3012`) — same raw button/axis mapping |
 | Service | Amazon Luna (luna.amazon.it) |
 
 Other units of the same controller should behave the same, but these are

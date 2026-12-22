@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "8BitDo Ultimate 2C Gamepad Fix",
   "version": "1.0.0",
-  "description": "Remaps the 8BitDo Ultimate 2C Wired (2dc8:301d) and 8BitDo Ultimate wireless (2dc8:3012) to the standard Xbox gamepad layout for Amazon Luna.",
+  "description": "Remaps the 8BitDo Ultimate 2C Wired (2dc8:301d) and 8BitDo Ultimate wireless (2dc8:3012) in D-input mode to the standard Xbox gamepad layout for Amazon Luna.",
   "content_scripts": [
     {
       "matches": [

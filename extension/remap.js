@@ -1,5 +1,5 @@
-// Remaps the 8BitDo Ultimate 2C Wired (D-input mode, USB 2dc8:301d) and
-// 8BitDo Ultimate wireless (USB 2dc8:3012) controllers to the W3C "standard"
+// Remaps the 8BitDo Ultimate 2C Wired (USB 2dc8:301d) and 8BitDo Ultimate
+// wireless (USB 2dc8:3012) controllers in D-input mode to the W3C "standard"
 // gamepad layout, presented as an Xbox controller.
 (() => {
   if (window.__eightBitDoRemap) return;

@@ -2,7 +2,7 @@
 
 Make the **8BitDo Ultimate 2C Wired Controller** work on a Mac — tested with
 **Amazon Luna** in Google Chrome on Apple Silicon. Also supports the
-**8BitDo Ultimate wireless** (`2dc8:3012`).
+**8BitDo Ultimate wireless** in D-input mode (`2dc8:3012`).
 
 macOS has no driver for this controller's default mode, and browsers don't
 know its button layout. This project fixes both with no kernel extension,
@@ -87,7 +87,7 @@ numbers.
 | Mac | Apple M1 Pro, macOS 27.0.1 |
 | Browser | Google Chrome 155 |
 | Controller | 8BitDo Ultimate 2C Wired, D-input mode (`2dc8:301d`), USB device version `0x0114` (as reported in XInput mode) |
-| Also confirmed | 8BitDo Ultimate wireless (`2dc8:3012`) — same raw button/axis mapping |
+| Also confirmed | 8BitDo Ultimate wireless, D-input mode (`2dc8:3012`) — same raw button/axis mapping |
 | Service | Amazon Luna (luna.amazon.it) |
 
 Other units of the same controller should behave the same, but these are
